@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Movie Recommender — Личный кабинет</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <div class="topbar">
+        <div>
+            <h1>Привет, {{ user.username }}!</h1>
+            <p class="subtitle">Оцени фильмы и получай персональные рекомендации</p>
+        </div>
+
+        <form method="post" action="/logout">
+            <button type="submit" class="button danger">Выйти</button>
+        </form>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h2>Поставить оценку</h2>
+            <form method="post" action="/rate" class="form">
+                <label for="movie_id">Фильм</label>
+                <select name="movie_id" id="movie_id" required>
+                    {% for movie in movies_for_rating %}
+                        <option value="{{ movie.id }}">
+                            {{ movie.title }}
+                            {% if movie.release_year %}({{ movie.release_year }}){% endif %}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <label for="rating_value">Оценка</label>
+                <select name="rating_value" id="rating_value" required>
+                    <option value="0.5">0.5</option>
+                    <option value="1.0">1.0</option>
+                    <option value="1.5">1.5</option>
+                    <option value="2.0">2.0</option>
+                    <option value="2.5">2.5</option>
+                    <option value="3.0">3.0</option>
+                    <option value="3.5">3.5</option>
+                    <option value="4.0">4.0</option>
+                    <option value="4.5">4.5</option>
+                    <option value="5.0">5.0</option>
+                </select>
+
+                <button type="submit">Сохранить оценку</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Последние оценки</h2>
+            {% if rating_items %}
+                <ul class="list">
+                    {% for item in rating_items %}
+                        <li>
+                            <strong>{{ item.title }}</strong>
+                            {% if item.release_year %}({{ item.release_year }}){% endif %}
+                            <br>
+                            <span>{{ item.genres }}</span>
+                            <br>
+                            <span class="score">Твоя оценка: {{ item.rating }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>Ты пока не оценил ни одного фильма.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Твои рекомендации</h2>
+
+        {% if recommendations_error %}
+            <div class="alert error">{{ recommendations_error }}</div>
+        {% endif %}
+
+        {% if recommendations %}
+            <div class="recommendations">
+                {% for rec in recommendations %}
+                    <div class="recommendation-item">
+                        <h3>
+                            {{ rec.title }}
+                            {% if rec.release_year %}({{ rec.release_year }}){% endif %}
+                        </h3>
+                        <p>{{ rec.genres }}</p>
+                        <p class="score">Predicted score: {{ "%.3f"|format(rec.predicted_score) }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>Рекомендации появятся здесь после входа и оценок.</p>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>

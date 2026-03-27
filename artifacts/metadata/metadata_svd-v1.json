@@ -1,0 +1,8 @@
+{
+    "model_version": "svd-v1",
+    "rmse": 0.8730242958747065,
+    "mae": 0.6848721000675065,
+    "train_ratings_count": 1000209,
+    "test_size": 0.2,
+    "model_path": "artifacts/models/recommender_svd-v1.pkl"
+}

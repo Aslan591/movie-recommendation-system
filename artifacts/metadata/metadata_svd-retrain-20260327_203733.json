@@ -1,0 +1,11 @@
+{
+    "model_version": "svd-retrain-20260327_203733",
+    "rmse": 0.9195064545077607,
+    "mae": 0.7217509598559759,
+    "hit_rate_at_10": 0.3439774983454666,
+    "evaluated_users": 6044,
+    "train_ratings_count": 1000389,
+    "test_size": 0.2,
+    "evaluation_strategy": "leave-last-rating-per-user",
+    "model_path": "artifacts/models/recommender_svd-retrain-20260327_203733.pkl"
+}

@@ -1,0 +1,12 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.venv
+venv
+.git
+.idea
+.pytest_cache
+.mypy_cache
+alembic/__pycache__
+artifacts/models/*.pkl
